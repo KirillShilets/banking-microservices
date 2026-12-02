@@ -23,7 +23,8 @@ echo "Configuring branch protection for '$REPO' on '$BRANCH'"
 
 # Read currently configured checks so we don't wipe any manually added contexts.
 CURRENT_CONTEXTS="$(gh api "repos/${REPO}/branches/${BRANCH}/protection" --jq '.required_status_checks.contexts // []' 2>/dev/null || echo '[]')"
-CONTEXTS="$(echo "$CURRENT_CONTEXTS" | jq -c '. + ["CI passed"] | unique')"
+# Drop the legacy "CI gate" context that no workflow reports anymore.
+CONTEXTS="$(echo "$CURRENT_CONTEXTS" | jq -c 'map(select(. != "CI gate")) + ["CI passed"] | unique')"
 
 read -r -d '' BODY <<EOF || true
 {
