@@ -263,7 +263,7 @@ http://localhost:5173 поднимается с `VITE_DEMO_MODE=true` и `VITE_E
  - Secrets используются `SONAR_HOST_URL`, `SONAR_TOKEN` (и `BOT_TOKEN` для release-please);
  - Variables: `SONAR_PROJECT_KEY` (опционально);
  - Environments: `staging`, `production` — для production включить required reviewers и защиту от обхода;
- - Branch protection на `main`: required status check **CI gate** + review (см. `deploy/ci/protect-main.sh`).
+ - Branch protection на `main`: required status check **CI passed** + review (см. `deploy/ci/protect-main.sh`).
 
  ### Release / promotion flow
 
