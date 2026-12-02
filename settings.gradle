@@ -1,3 +1,11 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+        maven { url = uri('https://maven-central.storage-download.googleapis.com/maven2/') }
+    }
+}
+
 rootProject.name = 'spring-cloud-banking-system'
 include 'account-service'
 include 'bill-service'
