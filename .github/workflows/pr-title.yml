@@ -35,6 +35,7 @@ jobs:
             helm
             ci
             infra
+            main
           requireScope: false
           subjectPattern: ^(?![A-Z]).+$
           subjectPatternError: |

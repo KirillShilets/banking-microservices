@@ -4,7 +4,7 @@
 # GitHub REST API (requires `gh` CLI authenticated with admin rights on the
 # repository). Idempotent: safe to run repeatedly.
 #
-# Contexts: requires the "CI gate" check (the ci-success job in ci.yml) plus
+# Contexts: requires the "CI passed" check (the ci-success job in ci.yml) plus
 # any other status checks already configured on the branch.
 #
 # Usage: bash deploy/ci/protect-main.sh
@@ -23,7 +23,8 @@ echo "Configuring branch protection for '$REPO' on '$BRANCH'"
 
 # Read currently configured checks so we don't wipe any manually added contexts.
 CURRENT_CONTEXTS="$(gh api "repos/${REPO}/branches/${BRANCH}/protection" --jq '.required_status_checks.contexts // []' 2>/dev/null || echo '[]')"
-CONTEXTS="$(echo "$CURRENT_CONTEXTS" | jq -c '. + ["CI gate"] | unique')"
+# Drop the legacy "CI gate" context that no workflow reports anymore.
+CONTEXTS="$(echo "$CURRENT_CONTEXTS" | jq -c 'map(select(. != "CI gate")) + ["CI passed"] | unique')"
 
 read -r -d '' BODY <<EOF || true
 {
