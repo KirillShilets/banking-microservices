@@ -33,9 +33,10 @@ version = '1.0-SNAPSHOT'
 
 allprojects {
     repositories {
-        mavenCentral()
-        // Fallback mirror: used when Maven Central rate-limits CI runners (HTTP 429)
+        // Mirror first: Gradle falls through to the next repository only on
+        // HTTP 404, never on 429/5xx, so the fallback order would not help.
         maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
+        mavenCentral()
     }
 
     group = 'org.bank'
